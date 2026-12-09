@@ -133,7 +133,7 @@ h1,h2,h3,p{margin:0}
 .card-actions button:active{transform:scale(.98)}
 .btn-end{border-color:rgba(61,220,151,.35);background:rgba(61,220,151,.12);color:var(--accent)}
 .btn-alarm{border-color:rgba(255,90,95,.4);background:rgba(255,90,95,.14);color:#FFD3D4}
-.btn-del{flex:0 0 46px;color:var(--muted)}
+.card-actions .btn-del{flex:0 0 46px;color:var(--muted)}
 
 /* ---------- history ---------- */
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
