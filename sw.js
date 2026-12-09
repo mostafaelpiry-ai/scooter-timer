@@ -1,19 +1,22 @@
-const CACHE = 'scooter-v2';
-const ASSETS = [
+const CACHE = 'scooter-v3';
+const SHELL = [
   './',
   './index.html',
-  './style.css',
-  './app.js',
+  './style.css?v=2',
+  './app.js?v=2',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
   './icons/apple-touch-icon.png'
 ];
+
+const NETWORK_FIRST = /\.(?:css|js|webmanifest)$/;
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(ASSETS).catch(() => {}))
+      .then(cache => cache.addAll(SHELL).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -33,21 +36,22 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // الصفحة: نجيب الجديد لو النت شغال، ولو مفيش نرجع النسخة المحفوظة
-  if (req.mode === 'navigate') {
+  // الصفحة والملفات اللي بتتغير: نجيب الجديد الأول، ولو مفيش نت نرجع المحفوظ
+  const fresh = req.mode === 'navigate' || NETWORK_FIRST.test(url.pathname);
+  if (fresh) {
     event.respondWith(
       fetch(req)
         .then(res => {
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put('./index.html', copy)).catch(() => {});
+          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+        .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
     );
     return;
   }
 
-  // باقي الملفات: من الكاش الأول وبعدين الشبكة
+  // الصور والأيقونات: من الكاش الأول
   event.respondWith(
     caches.match(req).then(hit => hit || fetch(req).then(res => {
       const copy = res.clone();
