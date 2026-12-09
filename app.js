@@ -433,14 +433,13 @@
     document.querySelectorAll('.view').forEach(v => { v.hidden = true; });
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('is-active', t.dataset.view === view));
     $('#view-' + view).hidden = false;
-    const fab = $('#btn-new');
-    fab.hidden = view !== 'sessions';
   }
 
   /* ------------------------------------------------------------------
      ربط العناصر
      ------------------------------------------------------------------ */
   $('#btn-new').addEventListener('click', openSheet);
+  $('#btn-new-empty').addEventListener('click', openSheet);
   $('#btn-start').addEventListener('click', startSession);
   elSheet.addEventListener('click', e => { if (e.target === elSheet) closeSheet(); });
 

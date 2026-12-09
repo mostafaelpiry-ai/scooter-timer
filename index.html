@@ -54,6 +54,7 @@
         </span>
         <h2>مفيش جلسات شغالة</h2>
         <p>اضغط «جلسة جديدة»، حدد المدة، وابدأ العدّ.</p>
+        <button class="empty-cta" id="btn-new-empty" type="button">جلسة جديدة</button>
       </div>
     </section>
 
@@ -70,15 +71,13 @@
     </section>
   </main>
 
-  <button class="fab" id="btn-new" type="button">
-    <span class="fab-plus" aria-hidden="true">+</span>
-    جلسة جديدة
-  </button>
-
   <nav class="tabbar">
     <button class="tab is-active" type="button" data-view="sessions">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 13V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M9 2h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       الجلسات
+    </button>
+    <button class="tab-fab" id="btn-new" type="button" aria-label="جلسة جديدة">
+      <span aria-hidden="true">+</span>
     </button>
     <button class="tab" type="button" data-view="history">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -106,10 +105,10 @@
         <button class="chip" type="button" data-min="60">60 دقيقة</button>
       </div>
       <div class="stepper">
-        <button class="step-btn" type="button" id="dur-minus" aria-label="أقل">−</button>
+        <button class="step-btn" type="button" id="dur-plus" aria-label="أكتر">+</button>
         <input id="in-dur" class="dur-input" type="number" inputmode="numeric" min="1" max="1440" step="1" value="30" aria-label="المدة بالدقايق">
         <span class="unit">دقيقة</span>
-        <button class="step-btn" type="button" id="dur-plus" aria-label="أكتر">+</button>
+        <button class="step-btn" type="button" id="dur-minus" aria-label="أقل">−</button>
       </div>
     </div>
 

@@ -1,4 +1,4 @@
-const CACHE = 'scooter-v1';
+const CACHE = 'scooter-v2';
 const ASSETS = [
   './',
   './index.html',
